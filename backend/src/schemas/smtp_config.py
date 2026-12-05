@@ -28,7 +28,7 @@ class SmtpConfigUpdate(BaseModel):
     host: _SmtpText | None = None
     port: int | None = Field(default=None, ge=1, le=65535)
     username: _SmtpText | None = None
-    password: str | None = None
+    password: str | None = Field(default=None, min_length=1)
     from_email: EmailStr | None = Field(default=None, max_length=255)
     from_name: _SmtpText | None = None
     use_starttls: bool | None = None
